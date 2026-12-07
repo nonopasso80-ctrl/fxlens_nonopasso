@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FxLens Pro v3 — Vision IA & Extraction Exacte des Prix</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-logo">FX</div>
+                <div>
+                    <div class="brand-title">FxLens <span class="badge-pro">V3 VISION</span></div>
+                    <div class="brand-sub">Extraction Prix & Multi-TF</div>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <button class="nav-btn active" data-tab="scanner">
+                    <span class="nav-icon">👁️</span> Scanner Capture & Prix Exacts
+                </button>
+                <button class="nav-btn" data-tab="townhall">
+                    <span class="nav-icon">🌐</span> Townhall Communauté
+                </button>
+                <button class="nav-btn" data-tab="journal">
+                    <span class="nav-icon">📊</span> Journal Pro & Équité
+                </button>
+                <button class="nav-btn" data-tab="halal">
+                    <span class="nav-icon">☪️</span> Halal Hub Screener
+                </button>
+                <button class="nav-btn" data-tab="academy">
+                    <span class="nav-icon">🎓</span> Académie & Coach IA
+                </button>
+            </nav>
+
+            <!-- Configuration Clé API Gemini pour Vision Réelle -->
+            <div class="api-box">
+                <div class="api-header">
+                    <span class="status-dot" id="api-dot"></span>
+                    <span id="api-status-text">Mode Extraction Automatique</span>
+                </div>
+                <input type="password" id="gemini-api-key" class="text-input mono" placeholder="Clé API Gemini (Optionnel)...">
+                <button id="btn-save-key" class="btn-secondary">Activer Gemini Vision Pro</button>
+                <p class="api-hint">Astuce : Si vous avez une clé Gemini, l'IA lit <strong>exactement</strong> les chiffres de prix affichés à droite sur votre capture TradingView ou MetaTrader. Sans clé, l'outil analyse les prix par détection visuelle et saisie de calage.</p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- TAB 1: SCANNER & EXTRACTION PRIX CAPTURE -->
+            <section id="tab-scanner" class="tab-panel active">
+                <header class="page-header">
+                    <div>
+                        <h1>Scanner Capture d'Écran — Calage de Prix Exact</h1>
+                        <p>Importez vos captures (H4, H1, M15) depuis votre téléphone ou PC. Le bot extrait ou cale les niveaux sur vos prix réels pour éviter tout décalage.</p>
+                    </div>
+                    <div class="pair-input-wrap">
+                        <input type="text" id="active-pair" class="text-input mono-bold" value="XAU/USD" placeholder="Paire (ex: XAU/USD)">
+                        <input type="number" id="manual-current-price" class="text-input mono" placeholder="Prix actuel sur capture (ex: 2654.50)" step="any">
+                    </div>
+                </header>
+
+                <!-- 3 ZONES D'UPLOAD MULTI-TIMEFRAME -->
+                <div class="mtf-grid">
+                    <!-- H4 -->
+                    <div class="card upload-card">
+                        <div class="card-header">
+                            <span class="tf-tag">H4 • STRUCTURE MACRO</span>
+                            <button class="clear-tf-btn" data-tf="h4">✕</button>
+                        </div>
+                        <label class="drop-zone" for="file-h4" id="drop-h4">
+                            <input type="file" id="file-h4" accept="image/*" hidden>
+                            <div class="drop-placeholder" id="ph-h4">
+                                <span class="upload-icon">📸</span>
+                                <strong>Capture H4</strong>
+                                <span class="muted-text">Glisser, cliquer ou Ctrl+V</span>
+                            </div>
+                            <img id="preview-h4" class="preview-img" hidden alt="H4">
+                        </label>
+                        <div class="tf-telemetry mono" id="tel-h4">En attente...</div>
+                    </div>
+
+                    <!-- H1 -->
+                    <div class="card upload-card">
+                        <div class="card-header">
+                            <span class="tf-tag">H1 • TENDANCE</span>
+                            <button class="clear-tf-btn" data-tf="h1">✕</button>
+                        </div>
+                        <label class="drop-zone" for="file-h1" id="drop-h1">
+                            <input type="file" id="file-h1" accept="image/*" hidden>
+                            <div class="drop-placeholder" id="ph-h1">
+                                <span class="upload-icon">📸</span>
+                                <strong>Capture H1</strong>
+                                <span class="muted-text">Glisser, cliquer ou Ctrl+V</span>
+                            </div>
+                            <img id="preview-h1" class="preview-img" hidden alt="H1">
+                        </label>
+                        <div class="tf-telemetry mono" id="tel-h1">En attente...</div>
+                    </div>
+
+                    <!-- M15 -->
+                    <div class="card upload-card">
+                        <div class="card-header">
+                            <span class="tf-tag">M15 • TIMING ENTRÉE</span>
+                            <button class="clear-tf-btn" data-tf="m15">✕</button>
+                        </div>
+                        <label class="drop-zone" for="file-m15" id="drop-m15">
+                            <input type="file" id="file-m15" accept="image/*" hidden>
+                            <div class="drop-placeholder" id="ph-m15">
+                                <span class="upload-icon">📸</span>
+                                <strong>Capture M15</strong>
+                                <span class="muted-text">Glisser, cliquer ou Ctrl+V</span>
+                            </div>
+                            <img id="preview-m15" class="preview-img" hidden alt="M15">
+                        </label>
+                        <div class="tf-telemetry mono" id="tel-m15">En attente...</div>
+                    </div>
+                </div>
+
+                <!-- Barre de lancement -->
+                <div class="card action-bar-card">
+                    <div class="action-flex">
+                        <input type="text" id="extra-notes" class="text-input" placeholder="Notes ou précisions (ex: le prix actuel visible est 2650.50, ordre block en bas)...">
+                        <button id="btn-run-analysis" class="btn-primary">⚡ Analyser sur mes Prix Exacts</button>
+                    </div>
+                </div>
+
+                <!-- RÉSULTAT DU BOT -->
+                <div class="scanner-results-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <span>Diagnostic & Plan Calé sur vos Prix</span>
+                            <span id="verdict-badge" class="badge badge-warn">EN ATTENTE DE CAPTURE</span>
+                        </div>
+
+                        <div class="confluence-meter">
+                            <div class="meter-label">
+                                <span>Score de Confluence Multi-TF</span>
+                                <span class="mono-bold" id="confluence-score">0%</span>
+                            </div>
+                            <div class="meter-track">
+                                <div class="meter-fill" id="confluence-bar" style="width: 0%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="breakdown-list">
+                            <div class="bd-item"><strong>H4 :</strong> <span id="res-h4">Aucune image.</span></div>
+                            <div class="bd-item"><strong>H1 :</strong> <span id="res-h1">Aucune image.</span></div>
+                            <div class="bd-item"><strong>M15 :</strong> <span id="res-m15">Aucune image.</span></div>
+                        </div>
+
+                        <p class="analysis-summary" id="ai-summary">
+                            Importez vos captures et indiquez (si besoin) le prix exact actuel en haut à droite pour que le bot génère les niveaux calculés précisément par rapport à votre écran.
+                        </p>
+
+                        <div class="levels-grid">
+                            <div class="level-box">
+                                <span class="level-label">PRIX ENTRÉE EXACT</span>
+                                <span class="level-val mono" id="lvl-entry">—</span>
+                            </div>
+                            <div class="level-box danger">
+                                <span class="level-label">STOP LOSS (INVALIDATION)</span>
+                                <span class="level-val mono" id="lvl-sl">—</span>
+                            </div>
+                            <div class="level-box success">
+                                <span class="level-label">TAKE PROFIT 1 (1:2)</span>
+                                <span class="level-val mono" id="lvl-tp1">—</span>
+                            </div>
+                            <div class="level-box success">
+                                <span class="level-label">TAKE PROFIT 2 (1:3.5)</span>
+                                <span class="level-val mono" id="lvl-tp2">—</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Calculateur de lots -->
+                    <div class="card">
+                        <div class="card-header">
+                            <span>Calculateur de Risque & Lots</span>
+                            <span class="mono-accent">Gestion Stricte</span>
+                        </div>
+                        <div class="calc-grid">
+                            <div>
+                                <label>Capital ($)</label>
+                                <input type="number" id="calc-balance" class="text-input mono" value="10000">
+                            </div>
+                            <div>
+                                <label>Risque (%)</label>
+                                <input type="number" id="calc-risk" class="text-input mono" value="1.0" step="0.1">
+                            </div>
+                            <div>
+                                <label>Distance SL (pips)</label>
+                                <input type="number" id="calc-pips" class="text-input mono" value="45">
+                            </div>
+                        </div>
+                        <div class="calc-output">
+                            <div>
+                                <span class="muted-text">Risque ($)</span>
+                                <div class="mono-bold" id="out-risk-usd">$100.00</div>
+                            </div>
+                            <div>
+                                <span class="muted-text">Lot Recommandé</span>
+                                <div class="mono-bold accent-green" id="out-lot-size">0.22 Lots</div>
+                            </div>
+                        </div>
+                        <div class="bot-rules-box">
+                            <h4>Pourquoi vos prix différaient :</h4>
+                            <ul>
+                                <li>Chaque broker a des spreads et des cotations légèrement différentes.</li>
+                                <li>La v3 intègre maintenant la saisie du <strong>Prix Actuel exact</strong> de votre écran pour recaler les niveaux au pip près.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: TOWNHALL -->
+            <section id="tab-townhall" class="tab-panel">
+                <header class="page-header">
+                    <div>
+                        <h1>Townhall Communauté</h1>
+                        <p>Partagez vos plans avec vos prix exacts.</p>
+                    </div>
+                    <div class="filter-pills">
+                        <button class="pill active" data-filter="ALL">Tous</button>
+                        <button class="pill" data-filter="FOREX">Forex</button>
+                        <button class="pill" data-filter="GOLD">Or / Matières</button>
+                        <button class="pill" data-filter="CRYPTO">Crypto</button>
+                    </div>
+                </header>
+                <div class="card post-composer">
+                    <div class="composer-row">
+                        <input type="text" id="post-pair" class="text-input small-input" placeholder="Paire (ex: XAU/USD)">
+                        <select id="post-cat" class="select-input">
+                            <option value="FOREX">Forex</option>
+                            <option value="GOLD">Or / Matières</option>
+                            <option value="CRYPTO">Crypto</option>
+                        </select>
+                        <select id="post-bias" class="select-input">
+                            <option value="LONG">LONG</option>
+                            <option value="SHORT">SHORT</option>
+                        </select>
+                    </div>
+                    <textarea id="post-content" rows="2" placeholder="Partagez votre setup avec vos prix exacts..."></textarea>
+                    <div style="text-align: right; margin-top: 10px;">
+                        <button id="btn-publish-post" class="btn-primary">Publier</button>
+                    </div>
+                </div>
+                <div id="townhall-feed" class="feed-list"></div>
+            </section>
+
+            <!-- TAB 3: JOURNAL PRO -->
+            <section id="tab-journal" class="tab-panel">
+                <header class="page-header">
+                    <div>
+                        <h1>Journal Pro & Courbe d'Équité</h1>
+                        <p>Suivez vos performances et votre discipline.</p>
+                    </div>
+                </header>
+                <div class="kpi-grid">
+                    <div class="card kpi-card">
+                        <span class="muted-text">P&L Net</span>
+                        <div class="kpi-val mono accent-green" id="kpi-pnl">+$1,420.00</div>
+                    </div>
+                    <div class="card kpi-card">
+                        <span class="muted-text">Winrate</span>
+                        <div class="kpi-val mono" id="kpi-winrate">66.7%</div>
+                    </div>
+                    <div class="card kpi-card">
+                        <span class="muted-text">Profit Factor</span>
+                        <div class="kpi-val mono" id="kpi-pf">2.64</div>
+                    </div>
+                    <div class="card kpi-card">
+                        <span class="muted-text">Trades</span>
+                        <div class="kpi-val mono" id="kpi-count">6</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><span>Courbe d'Équité ($10,000 Initiaux)</span></div>
+                    <canvas id="equityChart" width="900" height="220"></canvas>
+                </div>
+                <div class="card">
+                    <div class="card-header"><span>Ajouter un Trade</span></div>
+                    <div class="trade-form-row">
+                        <input type="text" id="tr-pair" class="text-input" placeholder="Actif">
+                        <select id="tr-side" class="select-input"><option value="LONG">LONG</option><option value="SHORT">SHORT</option></select>
+                        <input type="number" id="tr-pnl" class="text-input mono" placeholder="P&L ($)">
+                        <input type="text" id="tr-note" class="text-input" placeholder="Note setup">
+                        <button id="btn-add-trade" class="btn-primary">+ Ajouter</button>
+                    </div>
+                    <table class="data-table">
+                        <thead><tr><th>Date</th><th>Actif</th><th>Sens</th><th>Setup</th><th>P&L</th></tr></thead>
+                        <tbody id="journal-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- TAB 4: HALAL HUB -->
+            <section id="tab-halal" class="tab-panel">
+                <header class="page-header">
+                    <div>
+                        <h1>Halal Hub — Screening Finance Islamique</h1>
+                        <p>Conformité AAOIFI.</p>
+                    </div>
+                    <input type="text" id="halal-search" class="text-input" placeholder="Rechercher..." style="max-width: 260px;">
+                </header>
+                <div class="card">
+                    <table class="data-table">
+                        <thead><tr><th>Instrument</th><th>Catégorie</th><th>Statut</th><th>Remarques</th></tr></thead>
+                        <tbody id="halal-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- TAB 5: ACADÉMIE -->
+            <section id="tab-academy" class="tab-panel">
+                <header class="page-header">
+                    <div>
+                        <h1>Académie & Coach IA</h1>
+                        <p>Posez vos questions techniques.</p>
+                    </div>
+                </header>
+                <div class="academy-grid">
+                    <div class="lessons-stack">
+                        <div class="card lesson-card">
+                            <span class="badge badge-bull">ASTUCE PRIX EXACTS</span>
+                            <h3>Comment éviter tout décalage de prix</h3>
+                            <p>Indiquez toujours dans le champ <strong>Prix actuel sur capture</strong> la valeur exacte visible sur l'axe vertical de votre plateforme (TradingView, MT4/MT5).</p>
+                        </div>
+                    </div>
+                    <div class="card chat-card">
+                        <div class="card-header"><span>🤖 Coach Mentor FxLens</span></div>
+                        <div id="chat-messages" class="chat-box">
+                            <div class="msg bot">Bonjour ! Je suis prêt à analyser vos captures et à aligner les prix exactement sur votre écran.</div>
+                        </div>
+                        <div class="chat-input-row">
+                            <input type="text" id="chat-input" class="text-input" placeholder="Posez votre question...">
+                            <button id="btn-send-chat" class="btn-primary">Envoyer</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
